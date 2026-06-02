@@ -219,7 +219,6 @@ export function contactPage(formData = {}) {
       <div class="container">
         <div class="contact-layout">
           <form class="contact-form" id="contact-form" novalidate aria-label="Contact form">
-            <fieldset>
               <legend class="sr-only">Contact Form Fields</legend>
               <div class="form-row">
                 <div class="form-group">
@@ -257,7 +256,7 @@ export function contactPage(formData = {}) {
                   required aria-required="true">${formData.message || ''}</textarea>
                 <span class="form-error" id="message-error" role="alert"></span>
               </div>
-            </fieldset>
+            
             <div class="form-actions">
               <button type="submit" class="btn btn--primary btn--submit" id="submit-btn">
                 <span class="btn-text">Send Message</span>
