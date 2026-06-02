@@ -51,7 +51,7 @@ export function homePage() {
     <section class="services">
       <div class="container">
         <h2 class="section-title">What We Do</h2>
-        <div class="services__grid">
+        <div class="services__grid" role="list">
           ${[
         { icon: '⚡', title: 'ECU Remapping', desc: 'Custom dyno-tuned maps for maximum torque curve and power output without compromising reliability.' },
         { icon: '🔧', title: 'Engine Builds', desc: 'Forged internals, big bore kits, head work — built to handle serious boost pressure.' },
@@ -60,8 +60,8 @@ export function homePage() {
         { icon: '🛞', title: 'Brake Upgrades', desc: 'Big brake kits, braided lines, and pad compounds matched to your driving style.' },
         { icon: '📊', title: 'Dyno Testing', desc: 'In-house 4WD rolling road dyno. Every build is measured, not guessed.' },
     ].map(s => `
-            <div class="service-card">
-              <div class="service-card__icon">${s.icon}</div>
+            <div class="service-card" role="listitem">
+              <div class="service-card__icon" aria-hidden="true">${s.icon}</div>
               <h3>${s.title}</h3>
               <p>${s.desc}</p>
             </div>
@@ -218,80 +218,83 @@ export function contactPage(formData = {}) {
     <section class="contact-section">
       <div class="container">
         <div class="contact-layout">
-          <form class="contact-form" id="contact-form" novalidate>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="name">Full Name *</label>
-                <input type="text" id="name" name="name" placeholder="Marcus Dreyden"
-                  value="${formData.name || ''}" required autocomplete="name" />
-                <span class="form-error" id="name-error"></span>
+          <form class="contact-form" id="contact-form" novalidate aria-label="Contact form">
+            <fieldset>
+              <legend class="sr-only">Contact Form Fields</legend>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="name">Full Name <span aria-label="required">*</span></label>
+                  <input type="text" id="name" name="name" placeholder="Marcus Dreyden"
+                    value="${formData.name || ''}" required autocomplete="name" aria-required="true" />
+                  <span class="form-error" id="name-error" role="alert"></span>
+                </div>
+                <div class="form-group">
+                  <label for="email">Email <span aria-label="required">*</span></label>
+                  <input type="email" id="email" name="email" placeholder="you@example.com"
+                    value="${formData.email || ''}" required autocomplete="email" aria-required="true" />
+                  <span class="form-error" id="email-error" role="alert"></span>
+                </div>
               </div>
-              <div class="form-group">
-                <label for="email">Email *</label>
-                <input type="email" id="email" name="email" placeholder="you@example.com"
-                  value="${formData.email || ''}" required autocomplete="email" />
-                <span class="form-error" id="email-error"></span>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="phone">Phone</label>
+                  <input type="tel" id="phone" name="phone" placeholder="+1 555 000 0000"
+                    value="${formData.phone || ''}" autocomplete="tel" />
+                </div>
+                <div class="form-group">
+                  <label for="service">Service Interested In <span aria-label="required">*</span></label>
+                  <select id="service" name="service" required aria-required="true">
+                    <option value="" disabled ${!formData.service ? 'selected' : ''}>Select a service…</option>
+                    ${services.map(s => `<option value="${s}" ${formData.service === s ? 'selected' : ''}>${s}</option>`).join('')}
+                  </select>
+                  <span class="form-error" id="service-error" role="alert"></span>
+                </div>
               </div>
-            </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="phone">Phone</label>
-                <input type="tel" id="phone" name="phone" placeholder="+1 555 000 0000"
-                  value="${formData.phone || ''}" autocomplete="tel" />
+              <div class="form-group form-group--full">
+                <label for="message">Your Message <span aria-label="required">*</span></label>
+                <textarea id="message" name="message" rows="5"
+                  placeholder="Describe your car, current mods, and what you're looking to achieve…"
+                  required aria-required="true">${formData.message || ''}</textarea>
+                <span class="form-error" id="message-error" role="alert"></span>
               </div>
-              <div class="form-group">
-                <label for="service">Service Interested In *</label>
-                <select id="service" name="service" required>
-                  <option value="" disabled ${!formData.service ? 'selected' : ''}>Select a service…</option>
-                  ${services.map(s => `<option value="${s}" ${formData.service === s ? 'selected' : ''}>${s}</option>`).join('')}
-                </select>
-                <span class="form-error" id="service-error"></span>
-              </div>
-            </div>
-            <div class="form-group form-group--full">
-              <label for="message">Your Message *</label>
-              <textarea id="message" name="message" rows="5"
-                placeholder="Describe your car, current mods, and what you're looking to achieve…"
-                required>${formData.message || ''}</textarea>
-              <span class="form-error" id="message-error"></span>
-            </div>
+            </fieldset>
             <div class="form-actions">
               <button type="submit" class="btn btn--primary btn--submit" id="submit-btn">
                 <span class="btn-text">Send Message</span>
                 <span class="btn-spinner hidden">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="spin">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="spin" aria-hidden="true">
                     <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
                   </svg>
                 </span>
               </button>
             </div>
-            ${formData.error ? `<p class="form-global-error">${formData.error}</p>` : ''}
+            ${formData.error ? `<p class="form-global-error" role="alert">${formData.error}</p>` : ''}
           </form>
 
           <div class="contact-info">
             <div class="info-card">
-              <div class="info-icon">📍</div>
+              <div class="info-icon" aria-hidden="true">📍</div>
               <div>
                 <h4>Workshop</h4>
                 <p>14 Industrial Drive<br>Eastside Tech Park, Unit 7</p>
               </div>
             </div>
             <div class="info-card">
-              <div class="info-icon">🕐</div>
+              <div class="info-icon" aria-hidden="true">🕐</div>
               <div>
                 <h4>Hours</h4>
                 <p>Mon–Fri: 8am – 6pm<br>Sat: 9am – 3pm</p>
               </div>
             </div>
             <div class="info-card">
-              <div class="info-icon">📞</div>
+              <div class="info-icon" aria-hidden="true">📞</div>
               <div>
                 <h4>Phone</h4>
                 <p>+1 (555) 340-7790</p>
               </div>
             </div>
             <div class="info-card">
-              <div class="info-icon">✉️</div>
+              <div class="info-icon" aria-hidden="true">✉️</div>
               <div>
                 <h4>Email</h4>
                 <p>builds@atp-performance.com</p>
